@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>정유진 포트폴리오</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=Gowun+Dodum&family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+<script>(function(){var f=new URLSearchParams(location.search).get('font');if(f)document.documentElement.dataset.font=f})()</script>
+<style>
+/* ============================================================
+   글씨체 설정
+   ① 페이지 전체 글씨체는 아래 --font 한 줄로 정한다.
+   ② 주소 뒤에 ?font=이름 을 붙이면 고치지 않고 미리 볼 수 있다.
+      이름: geist, jalnan, pretendard, gmarket, serif, gowun
+   ============================================================ */
+:root{--font:'Gmarket Sans','Pretendard Variable',sans-serif}   /* 지마켓 산스 */
+[data-font="geist"]     {--font:'Geist','Pretendard Variable','Noto Sans KR',sans-serif}
+[data-font="jalnan"]    {--font:'Jalnan2','Pretendard Variable',sans-serif}
+[data-font="pretendard"]{--font:'Pretendard Variable','Noto Sans KR',sans-serif}
+[data-font="gmarket"]   {--font:'Gmarket Sans','Pretendard Variable',sans-serif}
+[data-font="serif"]     {--font:'Noto Serif KR',serif}
+[data-font="gowun"]     {--font:'Gowun Dodum','Pretendard Variable',sans-serif}
+@font-face{font-family:"Jalnan2";src:url("assets/fonts/Jalnan2.ttf") format("truetype");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Gmarket Sans";src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansLight.woff") format("woff");font-weight:100 300;font-display:swap}
+/* 본문(굵기 400)이 가늘어 보이지 않게, 400부터 Medium 을 쓴다 */
+@font-face{font-family:"Gmarket Sans";src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansMedium.woff") format("woff");font-weight:400 600;font-display:swap}
+@font-face{font-family:"Gmarket Sans";src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff") format("woff");font-weight:700 900;font-display:swap}
+html{font-synthesis:none}
+
+/* ── 기본 ── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:var(--font);background:#fff;color:#171717;line-height:1.5;-webkit-font-smoothing:antialiased;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;max-width:100%}
+.page{min-height:100vh;background:#fff;overflow:hidden}
+:root{--ease:cubic-bezier(.16,1,.3,1)}
+
+/* ── 줄바꿈 ──
+   한글은 낱말 중간에서 끊지 않고(keep-all), 여러 줄이 되면 줄 길이를 고르게 맞춰 마지막 줄에 한 낱말만 남지 않게 한다.
+   본문은 문장(또는 구절)마다 <span>으로 감싼다. 한 줄에 들어가면 통째로 두고, 넘치면 그 문장부터 다음 줄로 넘긴다. */
+.hero p,.bottom p,.row .what,.row .did,.row .meta,.drawer nav a{text-wrap:balance}
+.bottom p span,.row .did span{display:inline-block;max-width:100%;text-wrap:balance}
+.row .meta span{white-space:nowrap}   /* 「2026.08 – 09」 같은 묶음이 중간에서 끊기지 않게 */
+
+/* ── 1. 상단 바 ── */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:16px}
+.nav .mark{display:block;width:28px;height:28px}
+.burger{position:absolute;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 8px}
+.burger span{display:block;width:24px;height:1.5px;background:#171717;border-radius:999px;transition:all .3s}
+.burger:hover span{width:20px}
+.pill{display:none;font-size:14px;font-weight:500;color:#fff;background:#171717;border-radius:999px;padding:10px 20px;transition:background-color .15s}
+.pill:hover{background:#262626}
+.nav .spacer{width:28px}
+
+/* 메뉴 */
+.veil{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:all .5s var(--ease)}
+.drawer{position:fixed;inset:0;z-index:70;background:#fff;display:flex;flex-direction:column;opacity:0;transform:translateY(100%);transition:all .5s var(--ease);visibility:hidden}
+.menu-open .veil{opacity:1;pointer-events:auto}
+.menu-open .drawer{opacity:1;transform:none;visibility:visible}
+.drawer header{display:flex;align-items:center;justify-content:space-between;padding:16px}
+.close{position:relative;width:40px;height:40px;border-radius:999px;display:grid;place-items:center;transition:background-color .15s}
+.close:hover{background:#f5f5f5}
+.close span{position:absolute;width:20px;height:1.5px;background:#171717;border-radius:999px;transition:all .5s var(--ease)}
+.close span:nth-child(1){transform:translateY(-3px)}
+.close span:nth-child(2){transform:translateY(3px)}
+.menu-open .close span:nth-child(1){transform:rotate(45deg)}
+.menu-open .close span:nth-child(2){transform:rotate(-45deg)}
+.drawer nav{display:flex;flex-direction:column;padding:32px 24px 0}
+.drawer nav a{font-size:30px;line-height:36px;font-weight:500;color:#171717;padding:12px 0;opacity:0;transform:translateX(32px);transition:all .5s var(--ease)}
+.drawer nav a:hover{color:#737373}
+.menu-open .drawer nav a{opacity:1;transform:none}
+.menu-open .drawer nav a:nth-child(1){transition-delay:150ms}
+.menu-open .drawer nav a:nth-child(2){transition-delay:210ms}
+.menu-open .drawer nav a:nth-child(3){transition-delay:270ms}
+.menu-open .drawer nav a:nth-child(4){transition-delay:330ms}
+.drawer .cta{padding:48px 24px 0;opacity:0;transform:translateY(16px);transition:all .5s var(--ease)}
+.menu-open .drawer .cta{opacity:1;transform:none;transition-delay:400ms}
+.drawer .cta a{display:inline-block;font-size:14px;font-weight:500;color:#fff;background:#171717;border-radius:999px;padding:12px 24px;transition:background-color .15s}
+.drawer .cta a:hover{background:#262626}
+
+/* ── 2. 첫 화면 글 ── */
+.hero{padding:96px 16px 4px;text-align:center}
+.hero h1{font-size:36px;font-weight:600;letter-spacing:-.025em;color:#171717;line-height:1.05;max-width:768px;margin:0 auto}
+.hero p{margin:16px auto 0;font-size:16px;color:#171717;max-width:576px;line-height:1.625}
+
+/* ── 3. 그림 띠 ── */
+.strip{position:relative;padding:16px 0;overflow:hidden}
+.strip .mask{position:absolute;left:0;right:0;height:80px;z-index:10;pointer-events:none}
+.strip .mask.top{top:0}
+.strip .mask.btm{bottom:0}
+.strip .mask svg{display:block;width:100%;height:100%}
+.track{display:flex;width:max-content;gap:12px;padding:16px 0;-webkit-user-select:none;user-select:none;cursor:grab;will-change:transform;touch-action:pan-y}
+.track.grabbing{cursor:grabbing}
+.slide{width:240px;height:320px;flex-shrink:0;border-radius:16px;overflow:hidden;background:#f5f5f5}
+.slide img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+
+/* ── 4. 아래 글 ── */
+.bottom{text-align:center;padding:8px 16px 48px;max-width:672px;margin:0 auto}
+.bottom p{font-size:16px;color:#171717;line-height:1.625}
+.bottom .links{margin-top:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+.bottom .links a{color:#171717;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#a3a3a3;transition:text-decoration-color .15s}
+.bottom .links a:hover{text-decoration-color:#171717}
+
+/* ── 5. 프로젝트 목록 ── */
+.projects{max-width:1024px;margin:0 auto;padding:32px 16px 96px}
+.projects h2{font-size:14px;font-weight:500;color:#737373;letter-spacing:.02em;padding-bottom:16px}
+.projects ol{list-style:none;border-top:1px solid #e5e5e5}
+.projects li{border-bottom:1px solid #e5e5e5}
+.row{display:grid;grid-template-columns:auto 1fr auto;align-items:start;gap:16px;width:100%;text-align:left;padding:24px 0;transition:padding .5s var(--ease)}
+.row .no{font-size:14px;font-weight:500;color:#a3a3a3;padding-top:6px;font-variant-numeric:tabular-nums}
+.row h3{font-size:24px;font-weight:600;letter-spacing:-.02em;line-height:1.2;color:#171717}
+.row h3 small{font-size:.6em;font-weight:500;color:#737373;margin-left:8px;letter-spacing:0}
+.row .what{margin-top:8px;font-size:16px;color:#171717;line-height:1.6}
+.row .did{margin-top:4px;font-size:14px;color:#525252;line-height:1.6}
+.row .meta{margin-top:12px;font-size:13px;color:#737373}
+.row .go{align-self:center;width:44px;height:44px;border-radius:999px;border:1px solid #d4d4d4;display:grid;place-items:center;transition:all .3s}
+.row .go svg{width:18px;height:18px;transition:transform .5s var(--ease)}
+.row:hover{padding-left:8px}
+.row:hover .go{background:#171717;border-color:#171717;color:#fff}
+.row:hover .go svg{transform:translateX(2px)}
+.row:focus-visible,.pill:focus-visible,.burger:focus-visible,.close:focus-visible,.bottom a:focus-visible,.vbar button:focus-visible,.vbar a:focus-visible{outline:2px solid #171717;outline-offset:4px;border-radius:8px}
+footer{border-top:1px solid #e5e5e5;padding:24px 16px 40px;text-align:center;font-size:13px;color:#737373}
+
+/* ── 프로젝트 보기 창 ── */
+.viewer{position:fixed;inset:0;z-index:100;background:#fff;display:flex;flex-direction:column;opacity:0;transform:translateY(24px);pointer-events:none;visibility:hidden;transition:opacity .5s var(--ease),transform .5s var(--ease),visibility 0s .5s}
+.viewing .viewer{opacity:1;transform:none;pointer-events:auto;visibility:visible;transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.vbar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px;padding:0 12px;border-bottom:1px solid #e5e5e5;background:#fff}
+.vbar button,.vbar a{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:#171717;padding:8px 12px;border-radius:999px;transition:background-color .15s;white-space:nowrap}
+.vbar button:hover,.vbar a:hover{background:#f5f5f5}
+.vbar svg{width:16px;height:16px}
+.vbar strong{font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vbody{position:relative;flex:1;min-height:0;background:#fafafa}
+.vbody p{position:absolute;inset:0;display:grid;place-items:center;font-size:14px;color:#737373}
+.vbody iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent}
+.vbar .wide{display:none}
+
+@media (min-width:640px){
+  .nav{padding:20px 24px}
+  .pill{display:inline-block}
+  .nav .spacer{display:none}
+  .drawer{inset:0 0 0 auto;width:100%;max-width:384px;height:100%;transform:translateX(100%)}
+  .drawer header{padding:20px 24px}
+  .hero{padding:112px 24px 4px}
+  .hero h1{font-size:48px}
+  .hero p{margin-top:24px;font-size:18px}
+  .strip .mask{height:100px}
+  .track{gap:16px}
+  .slide{width:320px;height:512px}
+  .bottom{padding:8px 24px 64px}
+  .bottom p{font-size:18px}
+  .bottom .links{margin-top:32px;flex-direction:row;gap:32px}
+  .projects{padding:32px 24px 112px}
+  .row{gap:32px;padding:32px 0}
+  .row h3{font-size:32px}
+  .vbar{padding:0 16px}
+  .vbar .wide{display:inline}
+}
+@media (min-width:768px){
+  .nav{padding-left:40px;padding-right:40px}
+  .hero h1{font-size:72px}
+  .hero p,.bottom p{font-size:20px}
+  .projects{padding-left:40px;padding-right:40px}
+}
+@media (min-width:1024px){.hero h1{font-size:5.5rem}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition-duration:.01ms !important}}
+</style>
+</head>
+<body>
+<div class="page" id="page">
+
+  <!-- 1. 상단 바 -->
+  <header class="nav">
+    <a href="#top" aria-label="맨 위로">
+      <svg class="mark" viewBox="0 0 256 256" fill="#1a1a1a" aria-hidden="true"><path d="M 144 256 L 27.598 256 L 144 139.598 Z M 256 207.5 L 200 256 L 200 56 L 0 56 L 48 0 L 256 0 Z M 0 204.402 L 0 112 L 92.402 112 Z"/></svg>
+    </a>
+    <button class="burger" id="openMenu" aria-label="메뉴 열기" aria-expanded="false" aria-controls="drawer"><span></span><span></span></button>
+    <a class="pill" href="#projects">프로젝트 보기</a>
+    <div class="spacer" aria-hidden="true"></div>
+  </header>
+
+  <div class="veil" id="veil"></div>
+  <aside class="drawer" id="drawer" aria-label="메뉴">
+    <header>
+      <svg class="mark" width="28" height="28" viewBox="0 0 256 256" fill="#1a1a1a" aria-hidden="true"><path d="M 144 256 L 27.598 256 L 144 139.598 Z M 256 207.5 L 200 256 L 200 56 L 0 56 L 48 0 L 256 0 Z M 0 204.402 L 0 112 L 92.402 112 Z"/></svg>
+      <button class="close" id="closeMenu" aria-label="메뉴 닫기"><span></span><span></span></button>
+    </header>
+    <nav>
+      <a href="#/noddsay" data-open="noddsay">Noddsay</a>
+      <a href="#/cheongnyeon" data-open="cheongnyeon">청년다봥</a>
+      <a href="#/mysil" data-open="mysil">MYSIL</a>
+      <a href="#projects">Projects</a>
+    </nav>
+    <div class="cta"><a href="#projects">프로젝트 보기</a></div>
+  </aside>
+
+  <main id="top">
+    <!-- 2. 첫 화면 글 -->
+    <section class="hero">
+      <h1>Yujin Jung<br>Portfolio</h1>
+      <p>SSAFY 15기에서 만든 세 프로젝트를 한곳에 모았습니다</p>
+    </section>
+
+    <!-- 3. 그림 띠: 끌어서 넘길 수 있고, 그림을 누르면 그 프로젝트가 열린다 -->
+    <section class="strip" aria-label="프로젝트 그림 모음">
+      <div class="mask top"><svg viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M0 0H1440V50C1440 50 1200 100 720 100C240 100 0 50 0 50V0Z"/></svg></div>
+      <div class="track" id="track"></div>
+      <div class="mask btm"><svg viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M0 100H1440V50C1440 50 1200 0 720 0C240 0 0 50 0 50V100Z"/></svg></div>
+    </section>
+
+    <!-- 4. 아래 글 -->
+    <section class="bottom">
+      <p><span>모션 인식 게임, 청년 지원금 서비스, 반려로봇 앱</span> <span>서로 다른 세 프로젝트에서 화면을 설계하고 구현했고,</span> <span>로고와 캐릭터, 영상까지 직접 만들었습니다</span></p>
+      <div class="links">
+        <a href="#projects">프로젝트 보기</a>
+        <a href="#/noddsay" data-open="noddsay">최근 프로젝트부터 보기</a>
+      </div>
+    </section>
+
+    <!-- 5. 프로젝트 목록 -->
+    <section class="projects" id="projects">
+      <h2>Projects</h2>
+      <ol>
+        <li><a class="row" href="#/noddsay" data-open="noddsay">
+          <span class="no">01</span>
+          <div>
+            <h3>Noddsay<small>노디세이</small></h3>
+            <p class="what">네 명이 함께 노를 젓는 AI 모션 레이싱 게임</p>
+            <p class="did"><span>Unity 게임 화면 9개와 경기 HUD, 동작 안내 17종, 결과 화면.</span> <span>로고와 오프닝 영상도 만들었습니다.</span></p>
+            <p class="meta"><span>SSAFY 자율 프로젝트</span> · <span>2026.10 – 11</span> · <span>게임 화면</span></p>
+          </div>
+          <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a></li>
+        <li><a class="row" href="#/cheongnyeon" data-open="cheongnyeon">
+          <span class="no">02</span>
+          <div>
+            <h3>청년다봥</h3>
+            <p class="what">내 조건 하나로 자격·금액·조합까지 찾아 주는 청년 지원금 서비스</p>
+            <p class="did"><span>React 화면과 실서버 연동, AI 챗봇 다봉이.</span> <span>로고와 마스코트도 만들었습니다.</span></p>
+            <p class="meta"><span>SSAFY 특화 프로젝트</span> · <span>2026.08 – 09</span> · <span>프론트엔드 · AI 챗봇</span></p>
+          </div>
+          <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a></li>
+        <li><a class="row" href="#/mysil" data-open="mysil">
+          <span class="no">03</span>
+          <div>
+            <h3>MYSIL<small>마실</small></h3>
+            <p class="what">현관문 밖까지 함께하는 분리형 AI 반려로봇</p>
+            <p class="did"><span>Flutter 앱의 화면 설계와 48개 화면, 통신 계층.</span> <span>로고와 펫 캐릭터도 만들었습니다.</span></p>
+            <p class="meta"><span>SSAFY 공통 프로젝트</span> · <span>2026.07 – 08</span> · <span>프론트엔드 (Flutter)</span></p>
+          </div>
+          <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>정유진 · SSAFY 15기 프로젝트 포트폴리오</footer>
+</div>
+
+<!-- 프로젝트 보기 창: 각 프로젝트 페이지를 이 안에 띄운다 -->
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="vTitle">
+  <div class="vbar">
+    <button id="vBack" aria-label="목록으로 돌아가기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>목록</button>
+    <strong id="vTitle"></strong>
+    <a id="vNew" target="_blank" rel="noopener"><span class="wide">새 탭에서 열기</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+  </div>
+  <div class="vbody">
+    <p id="vWait">불러오는 중입니다…</p>
+  </div>
+</div>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const root = document.documentElement;
+
+  // ── 프로젝트 ──
+  const PROJECTS = {
+    noddsay:     { title: 'Noddsay · 노디세이', file: 'projects/noddsay.html' },
+    cheongnyeon: { title: '청년다봥',            file: 'projects/cheongnyeon.html' },
+    mysil:       { title: 'MYSIL · 마실',        file: 'projects/mysil.html' },
+  };
+  // 띠에 넣는 그림: 프로젝트마다 대표 그림 한 장 (assets/<이름>.jpg). 프로젝트가 늘면 여기에 이름을 더한다.
+  const COVERS = ['noddsay', 'cheongnyeon', 'mysil'];
+
+  // ── 화면 잠금(메뉴나 보기 창이 열려 있는 동안) ──
+  const lock = () => { document.body.style.overflow = (root.classList.contains('menu-open') || root.classList.contains('viewing')) ? 'hidden' : ''; };
+
+  // ── 메뉴 ──
+  const openBtn = $('#openMenu'), closeBtn = $('#closeMenu');
+  const setMenu = on => { root.classList.toggle('menu-open', on); openBtn.setAttribute('aria-expanded', on); lock(); if (on) closeBtn.focus({ preventScroll: true }); };
+  openBtn.addEventListener('click', () => setMenu(true));
+  closeBtn.addEventListener('click', () => setMenu(false));
+  $('#veil').addEventListener('click', () => setMenu(false));
+  $$('#drawer a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+
+  // ── 프로젝트 보기 창 ──
+  const vbody = $('.vbody'), wait = $('#vWait');
+  let frame = null, shown = null;
+  // 프로젝트를 열 때마다 안쪽 창을 새로 만든다. 같은 창의 주소만 바꾸면 이동 기록이 쌓여 「뒤로」가 엉뚱하게 동작한다.
+  function mount(src) {
+    if (frame) frame.remove();
+    const f = document.createElement('iframe');
+    f.id = 'vFrame'; f.title = '프로젝트 페이지'; f.allow = 'autoplay; fullscreen'; f.allowFullscreen = true;
+    f.style.opacity = '0';
+    f.addEventListener('load', () => { if (f === frame) { wait.hidden = true; f.style.opacity = '1'; } });
+    f.src = src;
+    frame = f; vbody.appendChild(f);
+  }
+  function show(id) {
+    const p = PROJECTS[id];
+    if (!p) return hide();
+    if (shown !== id) {
+      wait.hidden = false;
+      mount(p.file);
+      $('#vTitle').textContent = p.title;
+      $('#vNew').href = p.file;
+      shown = id;
+    }
+    root.classList.add('viewing'); lock();
+    $('#vBack').focus({ preventScroll: true });
+  }
+  function hide() {
+    if (!root.classList.contains('viewing')) return;
+    root.classList.remove('viewing'); lock();
+    shown = null;
+    setTimeout(() => { if (!shown && frame) { frame.remove(); frame = null; } }, 500);   // 닫히는 동안은 화면을 유지하고, 닫힌 뒤 안쪽 창을 없애 영상을 멈춘다
+  }
+  const fromHash = () => { const m = location.hash.match(/^#\/(\w+)$/); if (m && PROJECTS[m[1]]) show(m[1]); else hide(); };
+  const go = id => { history.replaceState({ inside: false }, ''); history.pushState({ inside: true }, '', '#/' + id); fromHash(); };
+  const back = () => { if (history.state && history.state.inside) history.back(); else { history.replaceState(null, '', location.pathname + location.search); hide(); } };
+  addEventListener('hashchange', fromHash);
+  $$('[data-open]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); go(a.dataset.open); }));
+  $('#vBack').addEventListener('click', back);
+  addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (root.classList.contains('viewing')) back(); else setMenu(false); });
+
+  // ── 그림 띠: 계속 왼쪽으로 흐르고, 끌면 따라오고, 놓으면 미끄러지다가 다시 흐른다 ──
+  const track = $('#track');
+  // 대표 그림 한 벌을 화면을 채울 만큼 되풀이하고, 끊김 없이 이어지도록 그것을 두 번 놓는다
+  const cardW = matchMedia('(min-width:640px)').matches ? 336 : 252;
+  const sets = Math.max(2, Math.ceil(Math.max(innerWidth, screen.width) / (COVERS.length * cardW)) + 1);
+  const one = Array.from({ length: sets }, () => COVERS).flat();
+  [...one, ...one].forEach(id => {
+    const d = document.createElement('div'); d.className = 'slide'; d.dataset.project = id;
+    const im = new Image(); im.src = `assets/${id}.jpg`; im.alt = ''; im.draggable = false;
+    d.appendChild(im); track.appendChild(d);
+  });
+  const period = () => track.children[one.length].offsetLeft - track.children[0].offsetLeft;   // 한 바퀴의 정확한 길이
+  const SPEED = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 0.8;   // 한 프레임에 0.8px
+  let offset = 0, velocity = 0, dragging = false, startX = 0, startOffset = 0, lastX = 0, lastT = 0, moved = 0, downSlide = null;
+  track.addEventListener('pointerdown', e => {
+    dragging = true; velocity = 0; moved = 0;
+    track.setPointerCapture(e.pointerId);
+    startX = lastX = e.clientX; startOffset = offset; lastT = performance.now();
+    downSlide = e.target.closest('.slide');
+    track.classList.add('grabbing');
+  });
+  track.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    const now = performance.now(), dt = now - lastT, dx = e.clientX - lastX;
+    if (dt > 0) velocity = (dx / dt) * 16;                 // 60fps 기준으로 맞춘 속도
+    offset = startOffset + (e.clientX - startX);
+    moved = Math.max(moved, Math.abs(e.clientX - startX));
+    lastX = e.clientX; lastT = now;
+  });
+  const release = e => {
+    if (!dragging) return;
+    dragging = false; track.classList.remove('grabbing');
+    if (e.type === 'pointerup' && moved < 6 && downSlide) { velocity = 0; go(downSlide.dataset.project); }   // 끌지 않고 눌렀으면 그 프로젝트를 연다
+    downSlide = null;
+  };
+  track.addEventListener('pointerup', release);
+  track.addEventListener('pointercancel', release);
+  let prev = performance.now();
+  (function frameLoop(now = performance.now()) {
+    const k = Math.min(3, Math.max(0.25, (now - prev) / (1000 / 60))); prev = now;   // 주사율이 다른 화면에서도 60fps 기준 속도로 맞춘다
+    if (!dragging) {
+      if (Math.abs(velocity) > 0.1) { offset += velocity * k; velocity *= Math.pow(0.95, k); }
+      else { velocity = 0; if (!root.classList.contains('viewing')) offset -= SPEED * k; }
+    }
+    const half = period();
+    if (half > 0) { if (offset <= -half) offset += half; if (offset > 0) offset -= half; }
+    track.style.transform = `translate3d(${offset}px,0,0)`;
+    requestAnimationFrame(frameLoop);
+  })();
+
+  fromHash();
+})();
+</script>
+</body>
+</html>
